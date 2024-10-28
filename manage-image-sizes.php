@@ -539,7 +539,7 @@ function misp_media_row_actions( $actions, $post, $detached ) {
 	$options = get_plugin_options();
 	$url     = crop_ui_url( $post->ID );
 
-	$actions['misp'] = "<a href='${url}' title='" . __( 'Crop Image Sizes', 'manage-image-sizes' ) . "'>" . __( 'Crop Sizes', 'manage-image-sizes' ) . "</a>";
+	$actions['misp'] = "<a href='{$url}' title='" . __( 'Crop Image Sizes', 'manage-image-sizes' ) . "'>" . __( 'Crop Sizes', 'manage-image-sizes' ) . "</a>";
 
 	return $actions;
 }
