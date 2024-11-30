@@ -379,7 +379,7 @@ function misp_get_width_height( $size_information, $w, $h ){
 
 	// Sanity Check
 	if ( $dst_h == 0 || $dst_w == 0 ){
-		$logger->error( "Invalid derived dimensions: ${dst_w} x ${dst_h}" );
+		$logger->error( "Invalid derived dimensions: {$dst_w} x {$dst_h}" );
 	}
 	return compact( "dst_w", "dst_h" );
 }
@@ -729,7 +729,7 @@ function misp_init_iframe() {
 	// Check the input parameters and create the HTML
 	misp_edit_setup();
 
-	print( "<!DOCTYPE html>\n<html><head><title>${title}</title>\n" );
+	print( "<!DOCTYPE html>\n<html><head><title>{$title}</title>\n" );
 
 	print_head_scripts();
 	print_admin_styles();
