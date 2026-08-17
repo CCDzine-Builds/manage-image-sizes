@@ -6,11 +6,11 @@
  * @version     1.0.0
  * @author      Greg Sweet <greg@ccdzine.com>
  * @copyright   Copyright © 2019, Greg Sweet
- * @link        https://github.com/ControlledChaos/manage-image-sizes
+ * @link        https://github.com/CCDzine-Builds/manage-image-sizes
  * @license     GPL-3.0+ http://www.gnu.org/licenses/gpl-3.0.txt
  *
  * Plugin Name:  Manage Image Sizes
- * Plugin URI:   https://github.com/ControlledChaos/manage-image-sizes
+ * Plugin URI:   https://github.com/CCDzine-Builds/manage-image-sizes
  * Description:  A ClassicPress/WordPress plugin to add and manually edit image sizes.
  * Version:      1.0.0
  * Author:       Controlled Chaos Design

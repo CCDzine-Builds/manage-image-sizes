@@ -38,7 +38,7 @@ function misp_json_encode($mixed = null){
 		}
 	}
 
-	if ( $logger->get_log_count( Log_Class\PteLogMessage :: $ERROR ) > 0 
+	if ( $logger->get_log_count( Log_Class\PteLogMessage :: $ERROR ) > 0
 		|| $logger->get_log_count( Log_Class\PteLogMessage :: $WARN ) > 0 )
 	{
 		$logs['error'] = $logger->get_logs( Log_Class\PteLogMessage :: $ERROR | Log_Class\PteLogMessage :: $WARN );
@@ -176,7 +176,7 @@ function misp_get_image_data( $id, $size, $size_data ){
 	$fullsizepath = get_attached_file( $id );
 	$path_information = image_get_intermediate_size($id, $size);
 
-	if ( $path_information && 
+	if ( $path_information &&
 		@file_exists( dirname( $fullsizepath ) . DIRECTORY_SEPARATOR . $path_information['file'] )
 	){
 		return $path_information;
@@ -186,8 +186,8 @@ function misp_get_image_data( $id, $size, $size_data ){
 	// see ajax-thumbnail-rebuild plugin for inspiration
 	if ( false !== $fullsizepath && @file_exists($fullsizepath) ) {
 		// Create the image and update the wordpress metadata
-		$resized = image_make_intermediate_size( $fullsizepath, 
-			$size_data['width'], 
+		$resized = image_make_intermediate_size( $fullsizepath,
+			$size_data['width'],
 			$size_data['height'],
 			$size_data['crop']
 		);
@@ -239,17 +239,17 @@ function misp_body( $id ){
 	$logger = Log_Class\PteLogger :: singleton();
 	$options = get_plugin_options();
 
-	// Get the information needed for image preview 
+	// Get the information needed for image preview
 	//   (See wp-admin/includes/image-edit.php)
 	$nonce = wp_create_nonce("image_editor-$id");
 	$meta = wp_get_attachment_metadata($id, true);
 
 	if ( !is_array($meta) || empty( $meta['width'] ) || empty( $meta['height'] ) ){
-		$logger->error( 
+		$logger->error(
 			sprintf( __( "Invalid meta data for POST #%d: %s" )
 				, $id
-				, print_r( $meta, true ) 
-			) 
+				, print_r( $meta, true )
+			)
 		);
 		$logger->error( __( "Please contact support", 'manage-image-sizes' ) );
 	}
@@ -263,12 +263,12 @@ function misp_body( $id ){
 
 		/**
 		 * Check if a question mark is included in the URL. If so,
-		 * we use an ampersand rather than a question mark. This 
+		 * we use an ampersand rather than a question mark. This
 		 * fix makes it possible to use WPML.
-		 * 
+		 *
 		 * @author Daniel Koop <daniel@eenvoudmedia.nl>
 		 */
-		
+
 		if(strpos(admin_url('admin-ajax.php'), '?'))
 		{
 			$editor_image = sprintf("%s&action=misp_imgedit_preview&amp;_ajax_nonce=%s&amp;postid=%d&amp;rand=%d",
@@ -287,7 +287,7 @@ function misp_body( $id ){
 				rand(1,99999)
 			);
 		}
-		
+
 	}
 
 	require( MISP_PATH . "html/misp.php" );
@@ -345,7 +345,7 @@ function misp_check_int( $int ){
  * Get Destination width & height
  * ==============================
  * When the crop isn't set:
- *    the size information for the biggest dimension is accurate, 
+ *    the size information for the biggest dimension is accurate,
  *    but the other dimension is wrong
  */
 function misp_get_width_height( $size_information, $w, $h ){
@@ -393,7 +393,7 @@ function misp_get_width_height( $size_information, $w, $h ){
  *
  * Using the cache buster is a good idea because:
  *  * we shouldn't overwrite old images that have been placed into posts
- *  * keeps problems from occuring when I try to debug and people think picture
+ *  * keeps problems from occurring when I try to debug and people think picture
  *    didn't save, when it's just a caching issue
  *
  * @param $file the original file
@@ -424,9 +424,9 @@ function misp_generate_filename( $file, $w, $h, $transparent=false){
 /*
  * resize_images
  *
- * Take an array of sizes along with the associated resize data (w/h/x/y) 
+ * Take an array of sizes along with the associated resize data (w/h/x/y)
  * and save the images to a temp directory
- * 
+ *
  * OUTPUT: JSON object 'size: url'
  */
 function misp_resize_images(){
@@ -489,7 +489,7 @@ function misp_resize_images(){
 	foreach ( $sizes as $size => $data ){
 		// Get all the data needed to run image_create
 		//
-		//	$dst_w, $dst_h 
+		//	$dst_w, $dst_h
 		extract( misp_get_width_height( $data, $w, $h ) );
 		$logger->debug( "WIDTHxHEIGHT: $dst_w x $dst_h" );
 
@@ -506,7 +506,7 @@ function misp_resize_images(){
 		$editor = wp_get_image_editor( $original_file );
 		if ( is_a( $editor, "WP_Image_Editor_Imagick" ) ) $logger->debug( "EDITOR: ImageMagick" );
 		if ( is_a( $editor, "WP_Image_Editor_GD" ) ) $logger->debug( "EDITOR: GD" );
-		$crop_results = $editor->crop($x, $y, $w, $h, $dst_w, $dst_h); 
+		$crop_results = $editor->crop($x, $y, $w, $h, $dst_w, $dst_h);
 
 		if ( is_wp_error( $crop_results ) ){
 			$logger->error( "Error creating image: {$size}" );
@@ -551,7 +551,7 @@ function misp_resize_images(){
 		return misp_confirm_images(true);
 	}
 
-	return misp_json_encode( array( 
+	return misp_json_encode( array(
 		'thumbnails'        => $thumbnails,
 		'misp-nonce'         => $mispnonce,
 		'misp-delete-nonce'  => wp_create_nonce( "misp-delete-{$id}" )
@@ -649,17 +649,17 @@ function misp_confirm_images($immediate = false){
 		//print("IMAGE DIMENSIONS...");
 		//print_r( $image_dimensions );
 		$metadata = wp_get_attachment_metadata( $id, true );
-		$metadata['sizes'][$size] = array( 
+		$metadata['sizes'][$size] = array(
 			'file' => basename( $new_file ),
 			'width' => $w,
-			'height' => $h 
+			'height' => $h
 		);
 		$logger->debug( "Updating '{$size}' metadata: " . print_r( $metadata['sizes'][$size], true ) );
 		wp_update_attachment_metadata( $id, $metadata);
 	}
 	// Delete tmpdir
 	//misp_rmdir( $MISP_TMP_DIR );
-	return misp_json_encode( array( 
+	return misp_json_encode( array(
 		'thumbnails' => misp_get_all_alternate_size_information( $id ),
 		'immediate' => $immediate
 	) );
