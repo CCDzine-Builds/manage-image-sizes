@@ -14,12 +14,12 @@
  * Description:  A ClassicPress/WordPress plugin to add and manually edit image sizes.
  * Version:      1.0.0
  * Author:       Controlled Chaos Design
- * Author URI:   http://ccdzine.com/
+ * Author URI:   http://github.com/CCDzine-Builds
  * License:      GPL-3.0+
  * License URI:  https://www.gnu.org/licenses/gpl.txt
  * Text Domain:  manage-image-sizes
  * Domain Path:  /languages
- * Tested up to: 5.1.1
+ * Tested up to: 7.2.0
  */
 
 /**
