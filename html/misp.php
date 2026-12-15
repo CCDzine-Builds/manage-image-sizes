@@ -92,7 +92,7 @@ function asset( $path ) {
 							<span class="fa fa-caret-down" ng-hide="cropOptions"></span>
 							<span class="fa fa-caret-up" ng-show="cropOptions"></span>
 						</a>
-						<a ng-disabled="cropInProgress" class="button button-primary" ng-href="" ng-click="submitCrop()">
+						<a ng-disabled="cropInProgress" class="button crop-save-button" ng-href="" ng-click="submitCrop()">
 							<span ng-hide="cropInProgress">{{ cropText() }}</span>
 							<span ng-show="cropInProgress" class="fa fa-spin fa-spinner"></span>
 						</a>
